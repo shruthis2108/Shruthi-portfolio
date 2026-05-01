@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shruthi S — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --accent: #7c6ef5;
+    --accent2: #3fcfb4;
+    --accent3: #f5a84e;
+    --text: #f0eff8;
+    --muted: #7a7992;
+    --border: rgba(255,255,255,0.07);
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-head);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+    opacity: 0.6;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,110,245,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,110,245,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .hero-orb-1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(124,110,245,0.18), transparent 70%);
+    top: -100px; right: -80px;
+  }
+  .hero-orb-2 {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(63,207,180,0.12), transparent 70%);
+    bottom: 0; left: 10%;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent2);
+  }
+
+  .hero-name {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.3rem;
+  }
+  .hero-name .line-accent { color: var(--accent); }
+
+  .hero-sub {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    max-width: 520px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #9285ff; transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  section { padding: 6rem 3rem; position: relative; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 3.5rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 2;
+    font-weight: 300;
+  }
+  .about-text strong { color: var(--text); font-weight: 400; }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .edu-inst {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .edu-degree { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .edu-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .cgpa-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.2rem;
+    background: rgba(124,110,245,0.12);
+    border: 1px solid rgba(124,110,245,0.25);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+  .courses { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .course-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .skills-section { background: var(--surface); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .skill-cat {
+    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .skill-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .projects-list { display: flex; flex-direction: column; gap: 2rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    transition: border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+  }
+  .project-card:nth-child(1)::after { background: var(--accent); }
+  .project-card:nth-child(2)::after { background: var(--accent2); }
+  .project-card:nth-child(3)::after { background: var(--accent3); }
+  .project-card:hover { border-color: rgba(255,255,255,0.15); }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .project-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.9;
+    font-weight: 300;
+    max-width: 640px;
+  }
+  .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .project-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .project-arrow {
+    font-size: 1.5rem;
+    color: var(--muted);
+    opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover .project-arrow { opacity: 1; color: var(--accent); }
+
+  .certs-section { background: var(--surface); }
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .cert-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
+  .cert-issuer {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .cert-name { font-size: 0.88rem; font-weight: 700; line-height: 1.4; color: var(--text); }
+
+  .contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-title { margin-bottom: 1rem; }
+  .contact-sub {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.9;
+    font-weight: 300;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(124,110,245,0.06); }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.06em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.8s ease forwards; }
+  .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up-2 { animation-delay: 0.25s; opacity: 0; }
+  .fade-up-3 { animation-delay: 0.4s; opacity: 0; }
+  .fade-up-4 { animation-delay: 0.55s; opacity: 0; }
+  .fade-up-5 { animation-delay: 0.7s; opacity: 0; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>//</span> Shruthi S</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-tag fade-up fade-up-1">Available for opportunities</div>
+  <h1 class="hero-name fade-up fade-up-2">
+    SHRUTHI <span class="line-accent">S.</span>
+  </h1>
+  <p class="hero-sub fade-up fade-up-3">
+    IT undergraduate @ SRM · Cybersecurity & Software Development enthusiast.<br>
+    Building secure, scalable systems — one line at a time.
+  </p>
+  <div class="hero-cta fade-up fade-up-4">
+    <a class="btn btn-primary" href="#projects">View Projects →</a>
+    <a class="btn btn-ghost" href="mailto:shruthisuresh721@gmail.com">Get in Touch</a>
+  </div>
+  <div class="hero-stats fade-up fade-up-5">
+    <div class="stat-item">
+      <div class="stat-num">9.<span>2</span></div>
+      <div class="stat-label">CGPA</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3<span>+</span></div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">10<span>+</span></div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2027</div>
+      <div class="stat-label">Graduating</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">01 / About</div>
+  <h2 class="section-title">Curious builder,<br>security-minded coder.</h2>
+  <div class="about-grid">
+    <p class="about-text">
+      I'm an <strong>Information Technology student</strong> at SRM Institute of Science and Technology, passionate about building software that's not just functional — but <strong>secure, reliable, and inclusive</strong>.<br><br>
+      My interests span across <strong>cybersecurity, full-stack development, and data systems</strong>. I'm drawn to problems where design and security intersect, and I believe accessibility and fairness should be first-class concerns in every product.<br><br>
+      When I'm not coding, I'm exploring new certifications, studying how modern systems break, and figuring out how to make them better.
+    </p>
+    <div class="about-right">
+      <div class="edu-card">
+        <div class="edu-inst">SRM Institute of Science & Technology</div>
+        <div class="edu-degree">B.Tech — Information Technology</div>
+        <div class="edu-meta">2023 – 2027 · Chennai, India</div>
+        <div class="cgpa-badge">★ CGPA 9.2 / 10</div>
+        <div class="courses">
+          <span class="course-pill">Data Structures</span>
+          <span class="course-pill">DBMS</span>
+          <span class="course-pill">Machine Learning</span>
+          <span class="course-pill">Big Data Computing</span>
+          <span class="course-pill">Web Development</span>
+          <span class="course-pill">Privacy & Security</span>
+          <span class="course-pill">Computer Architecture</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+  <div class="section-label">02 / Skills</div>
+  <h2 class="section-title">Tools of the trade.</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(124,110,245,0.12);">🐍</div>
+      <div class="skill-cat">Languages</div>
+      <div class="skill-title">Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:rgba(124,110,245,0.1);border:1px solid rgba(124,110,245,0.25);color:#a99ef8;">Python</span>
+        <span class="skill-tag" style="background:rgba(124,110,245,0.1);border:1px solid rgba(124,110,245,0.25);color:#a99ef8;">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(63,207,180,0.1);">🌐</div>
+      <div class="skill-cat">Frontend</div>
+      <div class="skill-title">Web Technologies</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:rgba(63,207,180,0.08);border:1px solid rgba(63,207,180,0.2);color:#5dd9be;">HTML</span>
+        <span class="skill-tag" style="background:rgba(63,207,180,0.08);border:1px solid rgba(63,207,180,0.2);color:#5dd9be;">CSS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(245,168,78,0.1);">🗄️</div>
+      <div class="skill-cat">Data</div>
+      <div class="skill-title">Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:rgba(245,168,78,0.08);border:1px solid rgba(245,168,78,0.2);color:#f5c378;">MySQL</span>
+        <span class="skill-tag" style="background:rgba(245,168,78,0.08);border:1px solid rgba(245,168,78,0.2);color:#f5c378;">MongoDB</span>
+        <span class="skill-tag" style="background:rgba(245,168,78,0.08);border:1px solid rgba(245,168,78,0.2);color:#f5c378;">Relational DBs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(240,80,80,0.1);">🔐</div>
+      <div class="skill-cat">Security</div>
+      <div class="skill-title">Cybersecurity</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:rgba(240,80,80,0.08);border:1px solid rgba(240,80,80,0.2);color:#f08080;">Secure Coding</span>
+        <span class="skill-tag" style="background:rgba(240,80,80,0.08);border:1px solid rgba(240,80,80,0.2);color:#f08080;">Privacy Concepts</span>
+        <span class="skill-tag" style="background:rgba(240,80,80,0.08);border:1px solid rgba(240,80,80,0.2);color:#f08080;">Auth & Authorization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(124,110,245,0.1);">⚙️</div>
+      <div class="skill-cat">Core</div>
+      <div class="skill-title">Concepts</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:rgba(124,110,245,0.1);border:1px solid rgba(124,110,245,0.25);color:#a99ef8;">DSA</span>
+        <span class="skill-tag" style="background:rgba(124,110,245,0.1);border:1px solid rgba(124,110,245,0.25);color:#a99ef8;">OOP</span>
+        <span class="skill-tag" style="background:rgba(124,110,245,0.1);border:1px solid rgba(124,110,245,0.25);color:#a99ef8;">SDLC</span>
+        <span class="skill-tag" style="background:rgba(124,110,245,0.1);border:1px solid rgba(124,110,245,0.25);color:#a99ef8;">DBMS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(63,207,180,0.1);">🛠️</div>
+      <div class="skill-cat">Workflow</div>
+      <div class="skill-title">Dev Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:rgba(63,207,180,0.08);border:1px solid rgba(63,207,180,0.2);color:#5dd9be;">Git</span>
+        <span class="skill-tag" style="background:rgba(63,207,180,0.08);border:1px solid rgba(63,207,180,0.2);color:#5dd9be;">GitHub</span>
+        <span class="skill-tag" style="background:rgba(63,207,180,0.08);border:1px solid rgba(63,207,180,0.2);color:#5dd9be;">VS Code</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">03 / Projects</div>
+  <h2 class="section-title">Things I've built.</h2>
+  <div class="projects-list">
+    <div class="project-card">
+      <div>
+        <div class="project-num">Project 01</div>
+        <div class="project-title">FairUI — UI Fairness & Accessibility Tool</div>
+        <div class="project-desc">A web-based analyzer that scans website interfaces for fairness, accessibility, and inclusivity via URL input. Evaluates accessibility compliance, color contrast, representation bias, and language bias to produce structured fairness reports.</div>
+        <div class="project-tags">
+          <span class="project-tag">Web App</span>
+          <span class="project-tag">Accessibility</span>
+          <span class="project-tag">Fairness AI</span>
+          <span class="project-tag">Python</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-num">Project 02</div>
+        <div class="project-title">Lost & Found Application</div>
+        <div class="project-desc">A centralized web platform for reporting, tracking, and recovering lost items. Designed with a strong emphasis on usability and accessibility, enabling users to submit and search lost item records seamlessly.</div>
+        <div class="project-tags">
+          <span class="project-tag">Web App</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">UX Design</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-num">Project 03</div>
+        <div class="project-title">Attendance Monitoring System</div>
+        <div class="project-desc">A digital system automating attendance tracking through structured database management and efficient record retrieval, eliminating manual errors and streamlining institutional record-keeping workflows.</div>
+        <div class="project-tags">
+          <span class="project-tag">Automation</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">DBMS</span>
+          <span class="project-tag">Data Management</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="certs-section">
+  <div class="section-label">04 / Certifications</div>
+  <h2 class="section-title">Staying sharp.</h2>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#7c6ef5;">NPTEL</div>
+      <div class="cert-name">Big Data Computing</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#7c6ef5;">NPTEL</div>
+      <div class="cert-name">Privacy & Security in Online Social Media</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#7c6ef5;">NPTEL</div>
+      <div class="cert-name">Database Management Systems</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#3fcfb4;">Forage</div>
+      <div class="cert-name">Cybersecurity Analyst Job Simulation</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#3fcfb4;">MongoDB</div>
+      <div class="cert-name">Secure Self-Managed: Authentication & Authorization</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#f5a84e;">Oracle</div>
+      <div class="cert-name">CX Foundations</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#f5a84e;">Oracle</div>
+      <div class="cert-name">HCM Foundations</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#f5a84e;">Oracle</div>
+      <div class="cert-name">ERP Foundations</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer" style="color:#f5a84e;">Oracle</div>
+      <div class="cert-name">SCM Foundations</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="text-align:center;">05 / Contact</div>
+    <h2 class="section-title">Let's connect.</h2>
+    <p class="contact-sub">
+      Open to internships, collaborations, and opportunities in software development and cybersecurity. Feel free to reach out — I'd love to chat.
+    </p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:shruthisuresh721@gmail.com">✉ shruthisuresh721@gmail.com</a>
+      <a class="contact-link" href="tel:+917305716562">📞 +91 73057 16562</a>
+      <a class="contact-link" href="#">in LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Shruthi S · Built with intention · Chennai, India
+</footer>
+
+</body>
+</html>
